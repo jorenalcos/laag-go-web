@@ -7,6 +7,7 @@ const ItinerariesPage = lazy(() => import("../pages/ItinerariesPage"));
 const LoginPage = lazy(() => import("../pages/LoginPage"));
 const RegisterPage = lazy(() => import("../pages/RegisterPage"));
 const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
+const TourDetailsPage = lazy(() => import("../pages/TourDetailsPage"));
 
 function PageLoader() {
   return (
@@ -33,6 +34,7 @@ function AppRoutes() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<NotFoundPage />} />
+        <Route path="/tours/:slug" element={<TourDetailsPage />} />
       </Routes>
     </Suspense>
   );
