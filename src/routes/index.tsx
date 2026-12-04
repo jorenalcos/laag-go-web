@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 const HomePage = lazy(() => import("../pages/HomePage"));
 const ToursPage = lazy(() => import("../pages/ToursPage"));
@@ -8,6 +8,11 @@ const LoginPage = lazy(() => import("../pages/LoginPage"));
 const RegisterPage = lazy(() => import("../pages/RegisterPage"));
 const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
 const TourDetailsPage = lazy(() => import("../pages/TourDetailsPage"));
+const AdminLoginPage = lazy(() => import("../features/auth/pages/AdminLoginPage"));
+
+const AdminDashboardPage = lazy(() => import("../features/admin/pages/AdminDashboardPage"),);
+const AdminLayout = lazy(() => import("../components/admin/AdminLayout"),);
+const ProtectedRoute = lazy(() => import("../features/auth/components/ProtectedRoute"),);
 
 function PageLoader() {
   return (
@@ -35,6 +40,28 @@ function AppRoutes() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<NotFoundPage />} />
         <Route path="/tours/:slug" element={<TourDetailsPage />} />
+
+        <Route path="/admin/login" element={<AdminLoginPage />} />
+
+        <Route
+          element={
+            <ProtectedRoute
+              allowedRoles={["ADMIN", "MANAGER", "OPERATOR"]}
+              requiredPermission="dashboard:view"
+            />
+          }
+        >
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route
+              index
+              element={<Navigate to="/admin/dashboard" replace />}
+            />
+            <Route
+              path="dashboard"
+              element={<AdminDashboardPage />}
+            />
+          </Route>
+        </Route>
       </Routes>
     </Suspense>
   );

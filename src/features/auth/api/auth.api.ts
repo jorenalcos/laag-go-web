@@ -1,0 +1,72 @@
+import axios from "axios";
+import api from "../../../lib/axios";
+import type {
+  AuthResponse,
+  AuthUser,
+  LoginCredentials,
+  MeResponse,
+} from "../types/auth.types";
+
+function getApiErrorMessage(error: unknown): string {
+  if (axios.isAxiosError(error)) {
+    const responseMessage = error.response?.data?.message;
+
+    if (typeof responseMessage === "string") {
+      return responseMessage;
+    }
+
+    if (error.response?.status === 401) {
+      return "Invalid email or password.";
+    }
+
+    if (!error.response) {
+      return "Unable to connect to the server. Please try again.";
+    }
+  }
+
+  return error instanceof Error
+    ? error.message
+    : "Something went wrong. Please try again.";
+}
+
+export const authApi = {
+  async login(credentials: LoginCredentials) {
+    try {
+      const { data } = await api.post<AuthResponse>(
+        "/auth/login",
+        credentials,
+      );
+
+      if (!data.success || !data.data?.user) {
+        throw new Error(data.message || "Unable to sign in.");
+      }
+
+      const token = data.data.accessToken ?? data.data.token;
+
+      if (!token) {
+        throw new Error("Authentication token is missing from the response.");
+      }
+
+      return {
+        user: data.data.user,
+        token,
+      };
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error));
+    }
+  },
+
+  async me(): Promise<AuthUser> {
+    try {
+      const { data } = await api.get<MeResponse>("/auth/me");
+
+      if (!data.success || !data.data?.user) {
+        throw new Error("Unable to retrieve authenticated user.");
+      }
+
+      return data.data.user;
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error));
+    }
+  },
+};
