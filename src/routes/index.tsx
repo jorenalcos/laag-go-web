@@ -13,6 +13,7 @@ const AdminLoginPage = lazy(() => import("../features/auth/pages/AdminLoginPage"
 const AdminDashboardPage = lazy(() => import("../features/admin/pages/AdminDashboardPage"),);
 const AdminLayout = lazy(() => import("../components/admin/AdminLayout"),);
 const ProtectedRoute = lazy(() => import("../features/auth/components/ProtectedRoute"),);
+const InquiriesPage = lazy(() => import("../features/inquiries/pages/InquiriesPage"),);
 
 function PageLoader() {
   return (
@@ -59,6 +60,10 @@ function AppRoutes() {
             <Route
               path="dashboard"
               element={<AdminDashboardPage />}
+            />
+            <Route
+              path="inquiries"
+              element={<InquiriesPage />}
             />
           </Route>
         </Route>

@@ -52,7 +52,9 @@ export const authApi = {
         token,
       };
     } catch (error) {
-      throw new Error(getApiErrorMessage(error));
+      throw new Error(getApiErrorMessage(error), {
+        cause: error,
+      });
     }
   },
 
@@ -66,7 +68,9 @@ export const authApi = {
 
       return data.data.user;
     } catch (error) {
-      throw new Error(getApiErrorMessage(error));
+      throw new Error(getApiErrorMessage(error), {
+        cause: error,
+      });
     }
   },
 };
