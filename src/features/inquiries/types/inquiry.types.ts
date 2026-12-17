@@ -7,6 +7,24 @@ export type InquiryStatus =
   | "LOST"
   | "CANCELLED";
 
+export interface CreatePublicInquiryInput {
+  tourId?: string;
+  guestName: string;
+  guestEmail: string;
+  guestPhone?: string;
+  startDate?: string;
+  endDate?: string;
+  guestCount?: number;
+  pickupLocation?: string;
+  specialRequests?: string;
+}
+
+export interface CreatePublicInquiryResponse {
+  success: boolean;
+  message?: string;
+  data: { inquiry: Inquiry };
+}
+
 export interface Inquiry {
   id: string;
 

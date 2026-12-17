@@ -10,6 +10,7 @@ import type {
   InquiryListParams,
   UpdateInquiryInput,
   AssignInquiryInput,
+  CreatePublicInquiryInput,
 } from "../types/inquiry.types";
 
 export const inquiryKeys = {
@@ -33,6 +34,13 @@ export function useInquiries(params: InquiryListParams = {}) {
   return useQuery({
     queryKey: inquiryKeys.list(params),
     queryFn: () => inquiryApi.getAll(params),
+  });
+}
+
+export function useCreatePublicInquiry() {
+  return useMutation({
+    mutationFn: (payload: CreatePublicInquiryInput) =>
+      inquiryApi.createPublic(payload),
   });
 }
 

@@ -7,6 +7,8 @@ import type {
   UpdateInquiryInput,
   AssignInquiryInput,
   AssignmentHistoryResponse,
+  CreatePublicInquiryInput,
+  CreatePublicInquiryResponse,
 } from "../types/inquiry.types";
 
 interface ApiResponse<T> {
@@ -16,6 +18,15 @@ interface ApiResponse<T> {
 }
 
 export const inquiryApi = {
+  async createPublic(payload: CreatePublicInquiryInput) {
+    const response = await api.post<CreatePublicInquiryResponse>(
+      "/public/inquiries",
+      payload,
+    );
+
+    return response.data;
+  },
+
   async getAll(params: InquiryListParams = {}) {
     const response = await api.get<ApiResponse<InquiryListResponse>>(
       "/inquiries",

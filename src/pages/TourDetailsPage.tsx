@@ -12,6 +12,7 @@ import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import { usePublicTour } from "../features/tours/hooks/useTours";
 import TourItinerary from "../features/tours/components/TourItinerary";
+import PublicInquiryForm from "../features/inquiries/components/PublicInquiryForm";
 
 function formatPrice(
   price: string | null,
@@ -238,15 +239,18 @@ function TourDetailsPage() {
                       through an inquiry.
                     </p>
 
-                    <button
-                      type="button"
-                      disabled
-                      className="mt-6 w-full cursor-not-allowed rounded-xl bg-teal-700 px-5 py-3 font-semibold text-white opacity-60"
+                    <a
+                      href="#inquiry-form"
+                      className="mt-6 block w-full rounded-xl bg-teal-700 px-5 py-3 text-center font-semibold text-white transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2"
                     >
-                      Inquiry coming soon
-                    </button>
+                      Ask about this tour
+                    </a>
                   </div>
                 </aside>
+              </div>
+
+              <div className="mx-auto mt-10 max-w-2xl">
+                <PublicInquiryForm tourId={tour.id} tourTitle={tour.title} />
               </div>
 
             </div>
