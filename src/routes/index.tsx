@@ -14,6 +14,7 @@ const AdminDashboardPage = lazy(() => import("../features/admin/pages/AdminDashb
 const AdminLayout = lazy(() => import("../components/admin/AdminLayout"),);
 const ProtectedRoute = lazy(() => import("../features/auth/components/ProtectedRoute"),);
 const InquiriesPage = lazy(() => import("../features/inquiries/pages/InquiriesPage"),);
+const AdminItinerariesPage = lazy(() => import("../features/itineraries/pages/AdminItinerariesPage"),);
 
 function PageLoader() {
   return (
@@ -65,6 +66,16 @@ function AppRoutes() {
               path="inquiries"
               element={<InquiriesPage />}
             />
+            <Route
+              element={
+                <ProtectedRoute
+                  allowedRoles={["ADMIN", "MANAGER", "OPERATOR"]}
+                  requiredPermission="itinerary:read"
+                />
+              }
+            >
+              <Route path="itineraries" element={<AdminItinerariesPage />} />
+            </Route>
           </Route>
         </Route>
       </Routes>

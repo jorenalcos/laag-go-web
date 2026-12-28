@@ -38,6 +38,27 @@ export interface PublicTour {
   ItineraryTemplate: PublicItineraryTemplate | null; // Expand this when the API returns itinerary data.
 }
 
+export interface ManagedTourSummary {
+  id: string;
+  title: string;
+  durationDays: number;
+  status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+  defaultItineraryTemplateId: string | null;
+}
+
+export interface ManagedToursResponse {
+  success: boolean;
+  data: {
+    items: ManagedTourSummary[];
+    pagination: TourPagination;
+  };
+}
+
+export interface ManagedTourResponse {
+  success: boolean;
+  data: { tour: ManagedTourSummary };
+}
+
 export interface PublicToursParams {
   page?: number;
   limit?: number;
