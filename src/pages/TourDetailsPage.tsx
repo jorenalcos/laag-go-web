@@ -104,7 +104,9 @@ function TourDetailsPage() {
           {!isLoading && !isError && tour && (
             <div className="mt-8">
               <div className="overflow-hidden rounded-3xl bg-slate-100">
-                <div className="flex min-h-[280px] items-center justify-center bg-gradient-to-br from-teal-800 to-teal-600 px-6 py-16 text-center sm:min-h-[380px]">
+                <div className="relative flex min-h-[280px] items-center justify-center bg-gradient-to-br from-teal-800 to-teal-600 px-6 py-16 text-center sm:min-h-[380px]">
+                  {tour.TourMedia[0] && <img src={tour.TourMedia[0].MediaAsset.secureUrl} alt={`${tour.title} tour`} className="absolute inset-0 h-full w-full object-cover" />}
+                  {tour.TourMedia[0] && <div className="absolute inset-0 bg-slate-950/45" />}
                   <div className="max-w-2xl text-white">
                     <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-100">
                       Explore Cebu
@@ -118,6 +120,8 @@ function TourDetailsPage() {
                   </div>
                 </div>
               </div>
+
+              {tour.TourMedia.length > 1 && <section aria-label="Tour photo gallery" className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{tour.TourMedia.slice(1).map((item, index) => <a key={item.id} href={item.MediaAsset.secureUrl} target="_blank" rel="noreferrer" aria-label={`View ${tour.title} photo ${index + 2}`}><img src={item.MediaAsset.secureUrl} alt={`${tour.title} photo ${index + 2}`} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover" /></a>)}</section>}
 
 
               <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">

@@ -74,8 +74,20 @@ function ToursPage() {
               {data.items.map((tour) => (
                 <article
                   key={tour.id}
-                  className="rounded-2xl border border-slate-200 p-5"
+                  className="overflow-hidden rounded-2xl border border-slate-200"
                 >
+                  {tour.TourMedia[0] ? (
+                    <img
+                      src={tour.TourMedia[0].MediaAsset.secureUrl}
+                      alt={`${tour.title} tour image`}
+                      className="aspect-[4/3] w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-teal-800 to-teal-600 text-sm font-semibold text-teal-50">
+                      Explore Cebu
+                    </div>
+                  )}
+                  <div className="p-5">
                   <h2 className="text-lg font-bold text-slate-900">
                     {tour.title}
                   </h2>
@@ -94,6 +106,7 @@ function ToursPage() {
                   >
                     View details →
                   </Link>
+                  </div>
                 </article>
               ))}
             </div>

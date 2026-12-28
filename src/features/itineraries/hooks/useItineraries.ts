@@ -26,6 +26,14 @@ export function useItineraries(params: ItineraryListParams = {}, enabled = true)
   });
 }
 
+export function useAllItineraryTemplates(enabled = true) {
+  return useQuery({
+    queryKey: [...itineraryKeys.all, "all-templates"],
+    queryFn: () => itineraryApi.getAll(),
+    enabled,
+  });
+}
+
 function useItineraryMutation<TInput>(mutationFn: (input: TInput) => Promise<unknown>) {
   const queryClient = useQueryClient();
   return useMutation({

@@ -27,6 +27,16 @@ export const itineraryApi = {
     return response.data.data;
   },
 
+  async getAll() {
+    const firstPage = await itineraryApi.list({ page: 1, limit: 100 });
+    const remainingPages = await Promise.all(
+      Array.from({ length: Math.max(0, firstPage.pagination.totalPages - 1) }, (_, index) =>
+        itineraryApi.list({ page: index + 2, limit: 100 }),
+      ),
+    );
+    return [firstPage, ...remainingPages].flatMap((page) => page.items);
+  },
+
   async getById(id: string) {
     const response = await api.get<ApiEnvelope<{ itinerary: ItineraryTemplate }>>(`/itineraries/${id}`);
     return response.data.data.itinerary;

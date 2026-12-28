@@ -21,6 +21,26 @@ export interface PublicItineraryTemplate {
   ItineraryTemplateStop: ItineraryTemplateStop[];
 }
 
+export interface MediaAsset {
+  id: string;
+  publicId: string;
+  secureUrl: string;
+  format: string;
+  width: number;
+  height: number;
+  bytes: number;
+  createdAt: string;
+}
+
+export interface TourMediaAssociation {
+  id: string;
+  tourId: string;
+  mediaId: string;
+  sortOrder: number;
+  createdAt: string;
+  MediaAsset: MediaAsset;
+}
+
 export interface PublicTour {
   id: string;
   organizationId: string;
@@ -36,17 +56,58 @@ export interface PublicTour {
   updatedAt: string;
   defaultItineraryTemplateId: string | null;
   ItineraryTemplate: PublicItineraryTemplate | null; // Expand this when the API returns itinerary data.
+  TourMedia: TourMediaAssociation[];
 }
+
+export type TourStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
+export type TourPriceBasis = "PER_PERSON" | "PER_GROUP" | "CUSTOM_QUOTE";
 
 export interface ManagedTourSummary {
   id: string;
+  organizationId: string;
   title: string;
+  slug: string;
+  description: string | null;
+  currency: string;
+  priceBasis: TourPriceBasis;
+  basePrice: string | null;
   durationDays: number;
-  status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+  status: TourStatus;
+  defaultItineraryTemplateId: string | null;
+  createdAt: string;
+  updatedAt: string;
+  TourMedia: TourMediaAssociation[];
+}
+
+export interface ManagedTourParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  status?: TourStatus;
+  priceBasis?: TourPriceBasis;
+}
+
+export interface CreateTourInput {
+  title: string;
+  description?: string | null;
+  currency: string;
+  priceBasis: TourPriceBasis;
+  basePrice: number | null;
+  durationDays: number;
   defaultItineraryTemplateId: string | null;
 }
 
+export type UpdateTourInput = Partial<CreateTourInput>;
+
 export interface ManagedToursResponse {
+  success: boolean;
+  data: {
+    items: ManagedTourSummary[];
+    pagination: TourPagination;
+  };
+}
+
+export interface ManagedTourListResponse {
   success: boolean;
   data: {
     items: ManagedTourSummary[];
