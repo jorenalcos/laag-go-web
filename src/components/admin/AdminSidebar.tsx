@@ -71,7 +71,7 @@ const navigation = [
       {
         label: "Users & Roles",
         path: "/admin/users",
-        permission: "user:read",
+        permissions: ["user:read", "role:read"],
         icon: Users,
       },
       {
@@ -153,7 +153,9 @@ export default function AdminSidebar({
         <nav className="flex-1 space-y-7 overflow-y-auto px-4 py-6">
           {navigation.map((group) => {
             const visibleItems = group.items.filter((item) =>
-              hasPermission(item.permission),
+              item.permission
+                ? hasPermission(item.permission)
+                : item.permissions?.some((permission) => hasPermission(permission)) ?? false,
             );
 
             if (visibleItems.length === 0) return null;

@@ -22,6 +22,7 @@ const QuotationDetailsPage = lazy(() => import("../features/quotations/pages/Quo
 const BookingsPage = lazy(() => import("../features/bookings/pages/BookingsPage"),);
 const CreateBookingPage = lazy(() => import("../features/bookings/pages/CreateBookingPage"),);
 const BookingDetailsPage = lazy(() => import("../features/bookings/pages/BookingDetailsPage"),);
+const UserManagementPage = lazy(() => import("../features/users/pages/UserManagementPage"),);
 
 function PageLoader() {
   return (
@@ -104,6 +105,7 @@ function AppRoutes() {
             <Route element={<ProtectedRoute requiredPermission="tour:read" />}>
               <Route path="tours" element={<AdminToursPage />} />
             </Route>
+            <Route path="users" element={<UserManagementPage />} />
           </Route>
         </Route>
       </Routes>
