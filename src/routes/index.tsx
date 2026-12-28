@@ -15,6 +15,9 @@ const AdminLayout = lazy(() => import("../components/admin/AdminLayout"),);
 const ProtectedRoute = lazy(() => import("../features/auth/components/ProtectedRoute"),);
 const InquiriesPage = lazy(() => import("../features/inquiries/pages/InquiriesPage"),);
 const AdminItinerariesPage = lazy(() => import("../features/itineraries/pages/AdminItinerariesPage"),);
+const QuotationsPage = lazy(() => import("../features/quotations/pages/QuotationsPage"),);
+const CreateQuotationPage = lazy(() => import("../features/quotations/pages/CreateQuotationPage"),);
+const QuotationDetailsPage = lazy(() => import("../features/quotations/pages/QuotationDetailsPage"),);
 
 function PageLoader() {
   return (
@@ -66,6 +69,15 @@ function AppRoutes() {
               path="inquiries"
               element={<InquiriesPage />}
             />
+            <Route element={<ProtectedRoute requiredPermission="quotation:read" />}>
+              <Route path="quotations" element={<QuotationsPage />} />
+              <Route path="quotations/:id" element={<QuotationDetailsPage />} />
+            </Route>
+            <Route element={<ProtectedRoute requiredPermission="quotation:create" />}>
+              <Route element={<ProtectedRoute requiredPermission="inquiry:read" />}>
+                <Route path="quotations/new" element={<CreateQuotationPage />} />
+              </Route>
+            </Route>
             <Route
               element={
                 <ProtectedRoute
