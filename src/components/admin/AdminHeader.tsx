@@ -37,6 +37,9 @@ export default function AdminHeader({
           <p className="text-sm font-semibold text-slate-900">
             LaagGo Admin
           </p>
+          <p className="max-w-36 truncate text-xs text-slate-500">
+            {user?.organization?.name ?? "No organization membership"}
+          </p>
         </div>
       </div>
 
@@ -56,8 +59,8 @@ export default function AdminHeader({
           <p className="max-w-40 truncate text-sm font-semibold text-slate-800">
             {user?.name}
           </p>
-          <p className="text-xs text-slate-400">
-            {user?.role?.name ?? "No system role"}
+          <p className="max-w-52 truncate text-xs text-slate-500" title={user?.organization?.name ?? "No organization membership"}>
+            {user?.organization?.name ?? "No organization membership"}
           </p>
         </div>
 

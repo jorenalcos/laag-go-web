@@ -15,6 +15,7 @@ export interface AuthUser {
     dataScope: DataScope;
   } | null;
   permissions: string[];
+  organization: { id: string; name: string } | null;
 }
 
 export interface LoginCredentials {
