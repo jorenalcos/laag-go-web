@@ -27,7 +27,7 @@ export default function TourMediaGallery({ tourId }: { tourId: string }) {
   const auth = useAuthStore((state) => state.user);
   const hasPermission = useAuthStore((state) => state.hasPermission);
   const canManage = hasPermission("tour:update");
-  const hasAllScope = auth?.role.dataScope === "ALL";
+  const hasAllScope = auth?.role?.dataScope === "ALL";
   const media = useTourMedia(tourId, hasAllScope);
   const associate = useAssociateTourMedia();
   const reorder = useReorderTourMedia();

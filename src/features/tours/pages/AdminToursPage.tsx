@@ -64,7 +64,7 @@ export default function AdminToursPage() {
   const canArchive = hasPermission("tour:archive");
   const canReadItineraries = hasPermission("itinerary:read");
   const user = useAuthStore((state) => state.user);
-  const hasAllScope = user?.role.dataScope === "ALL";
+  const hasAllScope = user?.role?.dataScope === "ALL";
   const toursQuery = useManagedTourList({ page, limit: 10, ...(search.trim() ? { search: search.trim() } : {}), ...(status ? { status } : {}), ...(priceBasis ? { priceBasis } : {}) }, canRead && hasAllScope);
   const itinerariesQuery = useAllItineraryTemplates(canReadItineraries && hasAllScope);
   const createTour = useCreateManagedTour();

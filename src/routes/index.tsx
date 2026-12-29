@@ -7,6 +7,7 @@ const ItinerariesPage = lazy(() => import("../pages/ItinerariesPage"));
 const LoginPage = lazy(() => import("../pages/LoginPage"));
 const RegisterPage = lazy(() => import("../pages/RegisterPage"));
 const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
+const AdminUnauthorizedPage = lazy(() => import("../features/auth/pages/AdminUnauthorizedPage"));
 const TourDetailsPage = lazy(() => import("../pages/TourDetailsPage"));
 const AdminLoginPage = lazy(() => import("../features/auth/pages/AdminLoginPage"));
 
@@ -14,6 +15,7 @@ const AdminDashboardPage = lazy(() => import("../features/admin/pages/AdminDashb
 const AdminLayout = lazy(() => import("../components/admin/AdminLayout"),);
 const ProtectedRoute = lazy(() => import("../features/auth/components/ProtectedRoute"),);
 const InquiriesPage = lazy(() => import("../features/inquiries/pages/InquiriesPage"),);
+const InquiryDetailsPage = lazy(() => import("../features/inquiries/pages/InquiryDetailsPage"),);
 const AdminItinerariesPage = lazy(() => import("../features/itineraries/pages/AdminItinerariesPage"),);
 const AdminToursPage = lazy(() => import("../features/tours/pages/AdminToursPage"),);
 const QuotationsPage = lazy(() => import("../features/quotations/pages/QuotationsPage"),);
@@ -52,6 +54,9 @@ function AppRoutes() {
         <Route path="/tours/:slug" element={<TourDetailsPage />} />
 
         <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/admin/unauthorized" element={<AdminUnauthorizedPage />} />
+        </Route>
 
         <Route
           element={
@@ -70,10 +75,10 @@ function AppRoutes() {
               path="dashboard"
               element={<AdminDashboardPage />}
             />
-            <Route
-              path="inquiries"
-              element={<InquiriesPage />}
-            />
+            <Route element={<ProtectedRoute requiredPermission="inquiry:read" />}>
+              <Route path="inquiries" element={<InquiriesPage />} />
+              <Route path="inquiries/:id" element={<InquiryDetailsPage />} />
+            </Route>
             <Route element={<ProtectedRoute requiredPermission="quotation:read" />}>
               <Route path="quotations" element={<QuotationsPage />} />
               <Route path="quotations/:id" element={<QuotationDetailsPage />} />

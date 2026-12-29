@@ -51,7 +51,7 @@ export interface Inquiry {
 
   Tour: {
     id: string;
-    name: string;
+    title: string;
     slug?: string;
   } | null;
 
@@ -99,6 +99,13 @@ export interface UpdateInquiryInput {
 
 export interface AssignInquiryInput {
   assignedUserId: string;
+}
+
+export interface AssignableUser {
+  id: string;
+  name: string;
+  email: string;
+  Role: { code: "ADMIN" | "OPERATOR" };
 }
 
 export interface InquiryAssignment {

@@ -96,7 +96,7 @@ export default function InquiryTable({
               </td>
 
               <td className="px-5 py-4 text-sm text-slate-600">
-                {inquiry.Tour?.name ?? "Custom inquiry"}
+                {inquiry.Tour?.title ?? "Custom inquiry"}
               </td>
 
               <td className="px-5 py-4">

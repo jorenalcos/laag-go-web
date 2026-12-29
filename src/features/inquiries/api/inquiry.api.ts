@@ -9,6 +9,7 @@ import type {
   AssignmentHistoryResponse,
   CreatePublicInquiryInput,
   CreatePublicInquiryResponse,
+  AssignableUser,
 } from "../types/inquiry.types";
 
 interface ApiResponse<T> {
@@ -58,6 +59,11 @@ export const inquiryApi = {
     >(`/inquiries/${id}/assign`, payload);
 
     return response.data.data.inquiry;
+  },
+
+  async listAssignableUsers() {
+    const response = await api.get<ApiResponse<{ operators: AssignableUser[] }>>("/inquiries/operators");
+    return response.data.data.operators;
   },
 
   async getAssignmentHistory(

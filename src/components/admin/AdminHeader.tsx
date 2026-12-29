@@ -57,7 +57,7 @@ export default function AdminHeader({
             {user?.name}
           </p>
           <p className="text-xs text-slate-400">
-            {user?.role.name}
+            {user?.role?.name ?? "No system role"}
           </p>
         </div>
 

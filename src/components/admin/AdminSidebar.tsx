@@ -6,7 +6,6 @@ import {
   Map,
   Route,
   Users,
-  Settings,
   X,
   Compass,
 } from "lucide-react";
@@ -74,12 +73,6 @@ const navigation = [
         permissions: ["user:read", "role:read"],
         icon: Users,
       },
-      {
-        label: "Settings",
-        path: "/admin/settings",
-        permission: "settings:read",
-        icon: Settings,
-      },
     ],
   },
 ];
@@ -144,7 +137,7 @@ export default function AdminSidebar({
                 {user?.name}
               </p>
               <p className="text-xs text-teal-700">
-                {user?.role.name ?? "User"}
+                {user?.role?.name ?? "No system role"}
               </p>
             </div>
           </div>

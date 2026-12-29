@@ -13,7 +13,7 @@ export interface AuthUser {
     code: UserRole;
     name: string;
     dataScope: DataScope;
-  };
+  } | null;
   permissions: string[];
 }
 

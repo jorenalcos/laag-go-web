@@ -25,7 +25,7 @@ export default function ProtectedRoute({
     return <Navigate to="/admin/login" replace />;
   }
 
-  if (allowedRoles && !allowedRoles.includes(user.role.code)) {
+  if (allowedRoles && (!user.role || !allowedRoles.includes(user.role.code))) {
     return <Navigate to="/admin/unauthorized" replace />;
   }
 

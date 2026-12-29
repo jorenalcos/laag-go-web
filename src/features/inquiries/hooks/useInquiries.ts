@@ -116,3 +116,12 @@ export function useAssignInquiry() {
     },
   });
 }
+
+export function useAssignableUsers(enabled = true) {
+  return useQuery({
+    queryKey: [...inquiryKeys.all, "assignable-users"],
+    queryFn: inquiryApi.listAssignableUsers,
+    enabled,
+  });
+}
+
