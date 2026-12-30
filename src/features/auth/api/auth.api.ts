@@ -22,6 +22,14 @@ function getApiErrorMessage(error: unknown): string {
     }
 
     if (!error.response) {
+      if (error.code === "ERR_NETWORK") {
+        return "Unable to reach the server. Check the API connection or CORS configuration.";
+      }
+
+      if (error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
+        return "The request timed out. Please try again.";
+      }
+
       return "Unable to connect to the server. Please try again.";
     }
   }
