@@ -3,11 +3,11 @@ import type { Destination, DestinationInput, DestinationResponse, DestinationsRe
 
 export const destinationApi = {
   async getAdminDestinations() {
-    const response = await api.get<DestinationsResponse>("/destinations");
+    const response = await api.get<DestinationsResponse>("/destinations/admin");
     return response.data.data.destinations;
   },
   async getPublicDestinations() {
-    const response = await api.get<DestinationsResponse>("/public/destinations");
+    const response = await api.get<DestinationsResponse>("/destinations");
     return response.data.data.destinations;
   },
   async getPublicDestination(slug: string) {
