@@ -4,35 +4,17 @@ import { Link } from "react-router-dom";
 import DestinationCard, {
   type Destination,
 } from "../../../components/tours/DestinationCard";
-
-const destinations: Destination[] = [
-  {
-    name: "Kawasan Falls",
-    location: "Badian, Cebu",
-    image:
-      "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800&q=85",
-    tours: "12 experiences",
-    slug: "kawasan-falls",
-  },
-  {
-    name: "Oslob",
-    location: "Southern Cebu",
-    image:
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=85",
-    tours: "8 experiences",
-    slug: "oslob",
-  },
-  {
-    name: "Moalboal",
-    location: "Western Cebu",
-    image:
-      "https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=800&q=85",
-    tours: "10 experiences",
-    slug: "moalboal",
-  },
-];
+import { usePublicDestinations } from "../../destinations/hooks/useDestinations";
 
 function DestinationGrid() {
+  const query = usePublicDestinations();
+  const destinations: Destination[] = (query.data ?? []).map((item) => ({
+    name: item.name,
+    location: [item.city, item.region, item.country].filter(Boolean).join(", "),
+    image: item.CoverMedia?.secureUrl ?? "/tour-fallback.svg",
+    tours: `${item.publishedTourCount ?? 0} ${(item.publishedTourCount ?? 0) === 1 ? "experience" : "experiences"}`,
+    slug: item.slug,
+  }));
   return (
     <section
       id="destinations"
@@ -62,14 +44,17 @@ function DestinationGrid() {
         </Link>
       </div>
 
-      <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      {query.isPending ? <p role="status" className="rounded-xl bg-slate-50 p-8 text-center text-sm text-slate-500">Loading destinations…</p> : null}
+      {query.isError ? <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800"><p>Unable to load destinations.</p><button type="button" onClick={() => void query.refetch()} className="mt-2 font-semibold underline">Try again</button></div> : null}
+      {!query.isPending && !query.isError && destinations.length === 0 ? <p className="rounded-xl bg-slate-50 p-8 text-center text-sm text-slate-500">No destinations are available yet.</p> : null}
+      {destinations.length > 0 && <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
         {destinations.map((destination) => (
           <DestinationCard
             key={destination.slug}
             destination={destination}
           />
         ))}
-      </div>
+      </div>}
     </section>
   );
 }

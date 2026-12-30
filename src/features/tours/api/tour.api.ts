@@ -16,7 +16,7 @@ export const tourApi = {
   async getPublicTours(params: PublicToursParams = {}) {
     const response = await api.get<PublicToursResponse>(
       "/public/tours",
-      { params },
+      { params: { ...params, ...(params.destination ? { destination: params.destination } : {}) } },
     );
 
     return response.data.data;
@@ -85,6 +85,11 @@ export const tourApi = {
     const response = await api.patch<ManagedTourResponse>(`/tours/${tourId}`, {
       defaultItineraryTemplateId,
     });
+    return response.data.data.tour;
+  },
+
+  async setTourDestinations(tourId: string, destinationIds: string[]) {
+    const response = await api.patch<ManagedTourResponse>(`/tours/${encodeURIComponent(tourId)}/destinations`, { destinationIds });
     return response.data.data.tour;
   },
 };

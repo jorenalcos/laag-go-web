@@ -13,6 +13,9 @@ export const tourMediaApi = {
     const body = new FormData();
     body.append("image", file);
     const response = await api.post<ApiResponse<MediaAsset>>("/media/upload", body, {
+      // The shared API client defaults to JSON. Let the browser set the multipart
+      // boundary so Multer can read the `image` field and its File payload.
+      headers: { "Content-Type": undefined },
       onUploadProgress: (event) => {
         if (event.total) onProgress(Math.round((event.loaded / event.total) * 100));
       },

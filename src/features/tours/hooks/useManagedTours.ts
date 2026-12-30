@@ -56,6 +56,14 @@ export function useArchiveManagedTour() {
   return useMutation({ mutationFn: (id: string) => tourApi.archiveManagedTour(id), onSuccess: refresh });
 }
 
+export function useSetTourDestinations() {
+  const refresh = useRefreshTours();
+  return useMutation({
+    mutationFn: ({ tourId, destinationIds }: { tourId: string; destinationIds: string[] }) => tourApi.setTourDestinations(tourId, destinationIds),
+    onSuccess: refresh,
+  });
+}
+
 export function useSetTourItinerary() {
   const queryClient = useQueryClient();
   return useMutation({

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Illustration of Cebu mountains and sea">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#99e6dc"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#0f766e"/><stop offset="1" stop-color="#164e63"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="930" cy="170" r="76" fill="#fef3c7" opacity=".9"/>
+  <path d="M0 480 220 245l190 198 190-260 280 310 145-170 175 160v317H0Z" fill="#5c9b83"/>
+  <path d="m0 540 245-170 195 150 210-122 215 159 180-135 155 130v248H0Z" fill="#347c70"/>
+  <path d="M0 555q175-40 350 0t350 0 350 0 350 0v245H0Z" fill="url(#sea)"/>
+  <path d="M0 640q180-38 360 0t360 0 360 0 360 0" fill="none" stroke="#b7eee1" stroke-width="8" opacity=".7"/>
+</svg>

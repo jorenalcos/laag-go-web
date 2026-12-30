@@ -57,6 +57,7 @@ export interface PublicTour {
   defaultItineraryTemplateId: string | null;
   ItineraryTemplate: PublicItineraryTemplate | null; // Expand this when the API returns itinerary data.
   TourMedia: TourMediaAssociation[];
+  TourDestination: { destinationId: string; Destination: { id: string; slug: string; name: string } }[];
 }
 
 export type TourStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
@@ -77,6 +78,7 @@ export interface ManagedTourSummary {
   createdAt: string;
   updatedAt: string;
   TourMedia: TourMediaAssociation[];
+  TourDestination: { destinationId: string; Destination: { id: string; slug: string; name: string } }[];
 }
 
 export interface ManagedTourParams {
@@ -124,6 +126,7 @@ export interface PublicToursParams {
   page?: number;
   limit?: number;
   search?: string;
+  destination?: string;
 }
 
 export interface TourPagination {

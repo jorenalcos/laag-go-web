@@ -8,6 +8,7 @@ import {
   Users,
   X,
   Compass,
+  MapPin,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { useAuthStore } from "../../features/auth/store/auth.store";
@@ -60,6 +61,12 @@ const navigation = [
         path: "/admin/tours",
         permission: "tour:read",
         icon: Map,
+      },
+      {
+        label: "Destinations",
+        path: "/admin/destinations",
+        permission: "destination:read",
+        icon: MapPin,
       },
       {
         label: "Itineraries",

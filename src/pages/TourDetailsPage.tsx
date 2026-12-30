@@ -1,5 +1,6 @@
 
 import { Link, useParams } from "react-router-dom";
+import axios from "axios";
 import {
   ArrowLeft,
   CalendarDays,
@@ -40,6 +41,7 @@ function TourDetailsPage() {
     error,
     refetch,
   } = usePublicTour(slug ?? "");
+  const unavailable = isError && axios.isAxiosError(error) && error.response?.status === 404;
 
   return (
     <>
@@ -64,7 +66,7 @@ function TourDetailsPage() {
             </div>
           )}
 
-          {isError && (
+          {isError && !unavailable && (
             <div className="mx-auto max-w-lg py-24 text-center">
               <h1 className="text-2xl font-bold text-slate-900">
                 Unable to load this tour
@@ -84,13 +86,11 @@ function TourDetailsPage() {
             </div>
           )}
 
-          {!isLoading && !isError && !tour && (
+          {unavailable && (
             <div className="py-24 text-center">
-              <h1 className="text-2xl font-bold text-slate-900">
-                Tour not found
-              </h1>
+              <h1 className="text-2xl font-bold text-slate-900">Tour unavailable</h1>
               <p className="mt-3 text-slate-500">
-                This tour may no longer be available.
+                This tour may have been unpublished or is no longer available.
               </p>
               <Link
                 to="/tours"
@@ -105,8 +105,8 @@ function TourDetailsPage() {
             <div className="mt-8">
               <div className="overflow-hidden rounded-3xl bg-slate-100">
                 <div className="relative flex min-h-[280px] items-center justify-center bg-gradient-to-br from-teal-800 to-teal-600 px-6 py-16 text-center sm:min-h-[380px]">
-                  {tour.TourMedia[0] && <img src={tour.TourMedia[0].MediaAsset.secureUrl} alt={`${tour.title} tour`} className="absolute inset-0 h-full w-full object-cover" />}
-                  {tour.TourMedia[0] && <div className="absolute inset-0 bg-slate-950/45" />}
+                  <img src={tour.TourMedia[0]?.MediaAsset.secureUrl ?? "/tour-fallback.svg"} alt={tour.TourMedia[0] ? `${tour.title} tour` : "Cebu mountains and sea"} className="absolute inset-0 h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-slate-950/45" />
                   <div className="max-w-2xl text-white">
                     <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-100">
                       Explore Cebu
@@ -115,7 +115,7 @@ function TourDetailsPage() {
                       {tour.title}
                     </h1>
                     <p className="mt-4 text-teal-50">
-                      Discover your next Cebu adventure with LaagGo.
+                      {tour.description || "Discover your next Cebu adventure with LaagGo."}
                     </p>
                   </div>
                 </div>
@@ -247,7 +247,7 @@ function TourDetailsPage() {
                       href="#inquiry-form"
                       className="mt-6 block w-full rounded-xl bg-teal-700 px-5 py-3 text-center font-semibold text-white transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2"
                     >
-                      Ask about this tour
+                      Send inquiry
                     </a>
                   </div>
                 </aside>

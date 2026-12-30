@@ -13,7 +13,9 @@ import {
   useManagedTourList,
   useUpdateManagedTour,
   useUpdateManagedTourStatus,
+  useSetTourDestinations,
 } from "../hooks/useManagedTours";
+import { useAdminDestinations } from "../../destinations/hooks/useDestinations";
 import type { CreateTourInput, ManagedTourSummary, TourPriceBasis, TourStatus } from "../types/tour.types";
 
 const statuses: { value: TourStatus | ""; label: string }[] = [
@@ -62,6 +64,7 @@ export default function AdminToursPage() {
   const canCreate = hasPermission("tour:create");
   const canUpdate = hasPermission("tour:update");
   const canArchive = hasPermission("tour:archive");
+  const canReadDestinations = hasPermission("destination:read");
   const canReadItineraries = hasPermission("itinerary:read");
   const user = useAuthStore((state) => state.user);
   const hasAllScope = user?.role?.dataScope === "ALL";
@@ -137,7 +140,7 @@ export default function AdminToursPage() {
       {archiveTour.isError && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{errorMessage(archiveTour.error, "Unable to archive tour.")}</p>}
 
       {showCreate && <TourForm key="new-tour" itineraries={itinerariesQuery.data} pending={createTour.isPending} errorMessage={formError} onCancel={() => { setShowCreate(false); createTour.reset(); }} onSubmit={submitTour} />}
-      {editingTour && <TourForm key={editingTour.id} tour={editingTour} itineraries={itinerariesQuery.data} pending={updateTour.isPending} errorMessage={formError} onCancel={() => { setEditingTourId(null); updateTour.reset(); }} onSubmit={submitTour} />}
+      {editingTour && <><TourForm key={editingTour.id} tour={editingTour} itineraries={itinerariesQuery.data} pending={updateTour.isPending} errorMessage={formError} onCancel={() => { setEditingTourId(null); updateTour.reset(); }} onSubmit={submitTour} />{canUpdate && <DestinationAssignment key={`edit-${editingTour.id}`} tourId={editingTour.id} assigned={editingTour.TourDestination.map((item) => item.destinationId)} assignedNames={editingTour.TourDestination.map((item) => item.Destination.name)} canUpdate={canUpdate} canRead={canReadDestinations} />}</>}
       {canReadItineraries && itinerariesQuery.isError && (showCreate || editingTour) && <p role="alert" className="text-sm text-amber-800">Itinerary templates could not be loaded. Existing assignment is preserved where possible; choose no itinerary or retry before assigning one.</p>}
 
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -149,9 +152,20 @@ export default function AdminToursPage() {
         {!toursQuery.isLoading && !toursQuery.isError && pagination && pagination.totalPages > 1 && <div className="flex items-center justify-between border-t border-slate-100 px-5 py-4"><p className="text-xs text-slate-500">Page {pagination.page} of {pagination.totalPages} · {pagination.total} tour(s)</p><div className="flex gap-2"><button type="button" disabled={page <= 1 || toursQuery.isFetching} onClick={() => setPage((current) => current - 1)} className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 px-3 text-sm disabled:opacity-40"><ChevronLeft size={16} /> Previous</button><button type="button" disabled={page >= pagination.totalPages || toursQuery.isFetching} onClick={() => setPage((current) => current + 1)} className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 px-3 text-sm disabled:opacity-40">Next <ChevronRight size={16} /></button></div></div>}
       </section>
 
-      {selectedTour && !showCreate && !editingTour && <div className="space-y-3"><div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center"><h2 className="text-lg font-semibold text-slate-900">{selectedTour.title}</h2>{selectedTour.status === "PUBLISHED" && <Link to={`/tours/${selectedTour.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700">Open public preview <ExternalLink size={15} /></Link>}</div><TourMediaGallery key={selectedTour.id} tourId={selectedTour.id} /></div>}
+      {selectedTour && !showCreate && !editingTour && <div className="space-y-3"><div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center"><h2 className="text-lg font-semibold text-slate-900">{selectedTour.title}</h2>{selectedTour.status === "PUBLISHED" && <Link to={`/tours/${selectedTour.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700">Open public preview <ExternalLink size={15} /></Link>}</div><DestinationAssignment key={selectedTour.id} tourId={selectedTour.id} assigned={selectedTour.TourDestination.map((item) => item.destinationId)} assignedNames={selectedTour.TourDestination.map((item) => item.Destination.name)} canUpdate={canUpdate} canRead={canReadDestinations} /><TourMediaGallery key={selectedTour.id} tourId={selectedTour.id} /></div>}
 
       {statusConfirmation && <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-4"><section role="alertdialog" aria-modal="true" aria-labelledby="tour-status-title" className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl"><h2 id="tour-status-title" className="text-lg font-semibold text-slate-900">{statusConfirmation.status === "ARCHIVED" ? "Archive this tour?" : statusConfirmation.status === "PUBLISHED" ? "Publish this tour?" : "Return this tour to draft?"}</h2><p className="mt-2 text-sm text-slate-600">{statusConfirmation.status === "PUBLISHED" ? "The tour will appear in public tour listings." : statusConfirmation.status === "ARCHIVED" ? "Archived tours cannot be edited or republished through the current API." : "The tour will no longer appear in public listings."}</p><div className="mt-6 flex justify-end gap-2"><button type="button" disabled={statusPending} onClick={() => setStatusConfirmation(null)} className="rounded-lg border border-slate-200 px-4 py-2 text-sm">Cancel</button><button type="button" disabled={statusPending} onClick={runStatusAction} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 ${statusConfirmation.status === "ARCHIVED" ? "bg-rose-700" : "bg-teal-700"}`}>{statusPending ? "Updating…" : "Confirm"}</button></div></section></div>}
     </div>
   );
+}
+
+function DestinationAssignment({ tourId, assigned, assignedNames, canUpdate, canRead }: { tourId: string; assigned: string[]; assignedNames: string[]; canUpdate: boolean; canRead: boolean }) {
+  const [selected, setSelected] = useState<string[]>(assigned);
+  const destinations = useAdminDestinations(canRead);
+  const save = useSetTourDestinations();
+  function toggle(id: string) {
+    setSelected((current) => current.includes(id) ? current.filter((value) => value !== id) : [...current, id]);
+  }
+  const unchanged = selected.length === assigned.length && selected.every((id) => assigned.includes(id));
+  return <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-semibold text-slate-900">Destinations</h3><p className="mt-1 text-sm text-slate-500">Choose every destination this tour visits.</p></div>{canUpdate && canRead && <button type="button" disabled={save.isPending || unchanged || destinations.isError} onClick={() => save.mutate({ tourId, destinationIds: selected })} className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{save.isPending ? "Saving…" : "Save destinations"}</button>}</div>{!canRead ? <div className="mt-4"><p className="text-sm text-amber-800">You need destination:read permission to view available destinations.</p>{assignedNames.length > 0 && <p className="mt-2 text-sm text-slate-600">Currently assigned: {assignedNames.join(", ")}</p>}</div> : destinations.isPending ? <p role="status" className="mt-4 text-sm text-slate-500">Loading destinations…</p> : destinations.isError ? <div className="mt-4"><p role="alert" className="text-sm text-rose-700">{errorMessage(destinations.error, "Unable to load destinations.")}</p><button type="button" onClick={() => void destinations.refetch()} className="mt-2 rounded-lg border border-slate-200 px-3 py-2 text-sm">Try again</button></div> : destinations.data?.length ? <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{destinations.data.map((item) => { const isAssigned = selected.includes(item.id); const unavailable = item.status !== "ACTIVE"; return <label key={item.id} className="flex items-center gap-2 rounded-lg border border-slate-200 p-3 text-sm"><input type="checkbox" checked={isAssigned} disabled={!canUpdate || unavailable && !isAssigned || save.isPending} onChange={() => { save.reset(); toggle(item.id); }} className="accent-teal-700" /><span>{item.name}</span><span className={`ml-auto text-xs ${unavailable ? "text-amber-700" : "text-slate-400"}`}>{unavailable ? `${item.status.toLowerCase()}${isAssigned ? " · assigned" : " · unavailable"}` : item.status.toLowerCase()}</span></label>; })}</div> : <p className="mt-4 text-sm text-slate-500">No destinations are available. Create a destination before assigning one.</p>}{save.isError && <p role="alert" className="mt-3 text-sm text-rose-700">{errorMessage(save.error, "Unable to update destinations.")}</p>}{save.isSuccess && <p role="status" className="mt-3 text-sm text-emerald-700">Destinations saved.</p>}</section>;
 }

@@ -18,6 +18,7 @@ const InquiriesPage = lazy(() => import("../features/inquiries/pages/InquiriesPa
 const InquiryDetailsPage = lazy(() => import("../features/inquiries/pages/InquiryDetailsPage"),);
 const AdminItinerariesPage = lazy(() => import("../features/itineraries/pages/AdminItinerariesPage"),);
 const AdminToursPage = lazy(() => import("../features/tours/pages/AdminToursPage"),);
+const DestinationManagementPage = lazy(() => import("../features/destinations/pages/DestinationManagementPage"),);
 const QuotationsPage = lazy(() => import("../features/quotations/pages/QuotationsPage"),);
 const CreateQuotationPage = lazy(() => import("../features/quotations/pages/CreateQuotationPage"),);
 const QuotationDetailsPage = lazy(() => import("../features/quotations/pages/QuotationDetailsPage"),);
@@ -109,6 +110,9 @@ function AppRoutes() {
             </Route>
             <Route element={<ProtectedRoute requiredPermission="tour:read" />}>
               <Route path="tours" element={<AdminToursPage />} />
+            </Route>
+            <Route element={<ProtectedRoute requiredPermission="destination:read" />}>
+              <Route path="destinations" element={<DestinationManagementPage />} />
             </Route>
             <Route path="users" element={<UserManagementPage />} />
           </Route>
