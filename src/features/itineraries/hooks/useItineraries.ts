@@ -8,6 +8,7 @@ import type {
   UpdateItineraryInput,
   UpdateItineraryStopInput,
   ItineraryStopInput,
+  PublicItineraryParams,
 } from "../types/itinerary.types";
 
 export const itineraryKeys = {
@@ -16,7 +17,28 @@ export const itineraryKeys = {
   list: (params: ItineraryListParams) => [...itineraryKeys.lists(), params] as const,
   details: () => [...itineraryKeys.all, "detail"] as const,
   detail: (id: string) => [...itineraryKeys.details(), id] as const,
+  publicLists: () => [...itineraryKeys.all, "public", "list"] as const,
+  publicList: (params: PublicItineraryParams) =>
+    [...itineraryKeys.publicLists(), params] as const,
+  publicDetails: () => [...itineraryKeys.all, "public", "detail"] as const,
+  publicDetail: (id: string) =>
+    [...itineraryKeys.publicDetails(), id] as const,
 };
+
+export function usePublicItineraries(params: PublicItineraryParams = {}) {
+  return useQuery({
+    queryKey: itineraryKeys.publicList(params),
+    queryFn: () => itineraryApi.listPublic(params),
+  });
+}
+
+export function usePublicItinerary(id: string) {
+  return useQuery({
+    queryKey: itineraryKeys.publicDetail(id),
+    queryFn: () => itineraryApi.getPublicById(id),
+    enabled: Boolean(id),
+  });
+}
 
 export function useItineraries(params: ItineraryListParams = {}, enabled = true) {
   return useQuery({

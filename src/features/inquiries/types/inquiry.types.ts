@@ -9,6 +9,12 @@ export type InquiryStatus =
 
 export interface CreatePublicInquiryInput {
   tourId?: string;
+  itinerary?: {
+    type: "TEMPLATE";
+    templateId: string;
+    name: string;
+    durationDays: number;
+  };
   guestName: string;
   guestEmail: string;
   guestPhone?: string;

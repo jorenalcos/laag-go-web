@@ -4,6 +4,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 const HomePage = lazy(() => import("../pages/HomePage"));
 const ToursPage = lazy(() => import("../pages/ToursPage"));
 const ItinerariesPage = lazy(() => import("../pages/ItinerariesPage"));
+const ItineraryDetailsPage = lazy(() => import("../pages/ItineraryDetailsPage"));
 const LoginPage = lazy(() => import("../pages/LoginPage"));
 const RegisterPage = lazy(() => import("../pages/RegisterPage"));
 const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
@@ -49,6 +50,7 @@ function AppRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/tours" element={<ToursPage />} />
         <Route path="/itineraries" element={<ItinerariesPage />} />
+        <Route path="/itineraries/:id" element={<ItineraryDetailsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<NotFoundPage />} />

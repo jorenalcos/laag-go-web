@@ -5,6 +5,9 @@ import type {
   ItineraryListParams,
   ItineraryListResult,
   ItineraryStatus,
+  PublicItinerary,
+  PublicItineraryListResult,
+  PublicItineraryParams,
   ItineraryTemplate,
   ItineraryStopInput,
   UpdateItineraryInput,
@@ -12,6 +15,21 @@ import type {
 } from "../types/itinerary.types";
 
 export const itineraryApi = {
+  async listPublic(params: PublicItineraryParams = {}) {
+    const response = await api.get<ApiEnvelope<PublicItineraryListResult>>(
+      "/public/itineraries",
+      { params },
+    );
+    return response.data.data;
+  },
+
+  async getPublicById(id: string) {
+    const response = await api.get<ApiEnvelope<{ itinerary: PublicItinerary }>>(
+      `/public/itineraries/${encodeURIComponent(id)}`,
+    );
+    return response.data.data.itinerary;
+  },
+
   async list(params: ItineraryListParams = {}) {
     const response = await api.get<ApiEnvelope<ItineraryListResult>>("/itineraries", {
       params: {

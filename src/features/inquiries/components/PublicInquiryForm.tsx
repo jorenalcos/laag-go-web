@@ -34,8 +34,13 @@ const publicInquirySchema = z
 type PublicInquiryFormValues = z.infer<typeof publicInquirySchema>;
 
 interface PublicInquiryFormProps {
-  tourId: string;
+  tourId?: string;
   tourTitle: string;
+  itinerary?: {
+    templateId: string;
+    name: string;
+    durationDays: number;
+  };
 }
 
 function getSubmissionError(error: unknown) {
@@ -50,7 +55,11 @@ function getSubmissionError(error: unknown) {
 const fieldClassName =
   "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-700 focus:ring-2 focus:ring-teal-100";
 
-export default function PublicInquiryForm({ tourId, tourTitle }: PublicInquiryFormProps) {
+export default function PublicInquiryForm({
+  tourId,
+  tourTitle,
+  itinerary,
+}: PublicInquiryFormProps) {
   const createInquiry = useCreatePublicInquiry();
   const {
     register,
@@ -75,7 +84,17 @@ export default function PublicInquiryForm({ tourId, tourTitle }: PublicInquiryFo
     createInquiry.reset();
     try {
       await createInquiry.mutateAsync({
-        tourId,
+        ...(tourId ? { tourId } : {}),
+        ...(itinerary
+          ? {
+              itinerary: {
+                type: "TEMPLATE",
+                templateId: itinerary.templateId,
+                name: itinerary.name,
+                durationDays: itinerary.durationDays,
+              },
+            }
+          : {}),
         guestName: values.guestName.trim(),
         guestEmail: values.guestEmail.trim(),
         ...(values.guestPhone.trim() && { guestPhone: values.guestPhone.trim() }),
@@ -111,8 +130,12 @@ export default function PublicInquiryForm({ tourId, tourTitle }: PublicInquiryFo
 
   return (
     <section id="inquiry-form" className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 className="text-xl font-bold text-slate-900">Ask about this tour</h2>
-      <p className="mt-1 text-sm text-slate-500">Share your plans and we’ll get back to you.</p>
+      <h2 className="text-xl font-bold text-slate-900">
+        {itinerary ? "Request this itinerary" : "Ask about this tour"}
+      </h2>
+      <p className="mt-1 text-sm text-slate-500">
+        Share your plans and we’ll get back to you.
+      </p>
 
       <form className="mt-5 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div>
