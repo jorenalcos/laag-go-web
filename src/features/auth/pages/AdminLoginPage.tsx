@@ -1,9 +1,10 @@
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import AuthPageLayout from "../components/AuthPageLayout";
 import AdminLoginForm, {
   type AdminLoginFormValues,
 } from "../components/AdminLoginForm";
 import { useAuthStore } from "../store/auth.store";
+import { getAuthDestination } from "../utils/authRedirect";
 
 export default function AdminLoginPage() {
   const navigate = useNavigate();
@@ -11,6 +12,13 @@ export default function AdminLoginPage() {
   const login = useAuthStore((state) => state.login);
   const isLoading = useAuthStore((state) => state.isLoading);
   const error = useAuthStore((state) => state.error);
+  const user = useAuthStore((state) => state.user);
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const isInitialized = useAuthStore((state) => state.isInitialized);
+
+  if (isInitialized && isAuthenticated && user) {
+    return <Navigate to={getAuthDestination(user)} replace />;
+  }
 
   async function handleSubmit(values: AdminLoginFormValues) {
     try {
@@ -26,7 +34,7 @@ export default function AdminLoginPage() {
         return;
       }
 
-      navigate("/admin/dashboard", { replace: true });
+      navigate(getAuthDestination(user), { replace: true });
     } catch {
       // Error is displayed through the Zustand store.
     }

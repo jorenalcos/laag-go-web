@@ -10,6 +10,7 @@ const RegisterPage = lazy(() => import("../pages/RegisterPage"));
 const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
 const AdminUnauthorizedPage = lazy(() => import("../features/auth/pages/AdminUnauthorizedPage"));
 const TourDetailsPage = lazy(() => import("../pages/TourDetailsPage"));
+const TravelerAccountPage = lazy(() => import("../pages/TravelerAccountPage"));
 const AdminLoginPage = lazy(() => import("../features/auth/pages/AdminLoginPage"));
 
 const AdminDashboardPage = lazy(() => import("../features/admin/pages/AdminDashboardPage"),);
@@ -57,6 +58,9 @@ function AppRoutes() {
         <Route path="/tours/:slug" element={<TourDetailsPage />} />
 
         <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route element={<ProtectedRoute allowedRoles={["TRAVELER"]} allowRoleless redirectTo="/login" />}>
+          <Route path="/account" element={<TravelerAccountPage />} />
+        </Route>
         <Route element={<ProtectedRoute />}>
           <Route path="/admin/unauthorized" element={<AdminUnauthorizedPage />} />
         </Route>

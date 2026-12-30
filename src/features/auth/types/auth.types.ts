@@ -1,4 +1,4 @@
-export type UserRole = "ADMIN" | "MANAGER" | "OPERATOR";
+export type UserRole = "ADMIN" | "MANAGER" | "OPERATOR" | "TRAVELER";
 export type DataScope = "ALL" | "ASSIGNED";
 
 export interface AuthUser {
@@ -23,6 +23,13 @@ export interface LoginCredentials {
   password: string;
 }
 
+export interface RegisterCredentials {
+  name: string;
+  email: string;
+  password: string;
+  acceptedTerms: true;
+}
+
 export interface AuthResponse {
   success: boolean;
   message?: string;
@@ -35,6 +42,14 @@ export interface AuthResponse {
 
 export interface MeResponse {
   success: boolean;
+  data: {
+    user: AuthUser;
+  };
+}
+
+export interface RegisterResponse {
+  success: boolean;
+  message?: string;
   data: {
     user: AuthUser;
   };

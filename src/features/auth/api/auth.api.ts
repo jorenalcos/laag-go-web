@@ -5,6 +5,8 @@ import type {
   AuthUser,
   LoginCredentials,
   MeResponse,
+  RegisterCredentials,
+  RegisterResponse,
 } from "../types/auth.types";
 
 function getApiErrorMessage(error: unknown): string {
@@ -30,6 +32,25 @@ function getApiErrorMessage(error: unknown): string {
 }
 
 export const authApi = {
+  async register(credentials: RegisterCredentials): Promise<AuthUser> {
+    try {
+      const { data } = await api.post<RegisterResponse>(
+        "/auth/register",
+        credentials,
+      );
+
+      if (!data.success || !data.data?.user) {
+        throw new Error(data.message || "Unable to create your account.");
+      }
+
+      return data.data.user;
+    } catch (error) {
+      throw new Error(getApiErrorMessage(error), {
+        cause: error,
+      });
+    }
+  },
+
   async login(credentials: LoginCredentials) {
     try {
       const { data } = await api.post<AuthResponse>(

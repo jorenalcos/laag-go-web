@@ -5,11 +5,15 @@ import type { UserRole } from "../types/auth.types";
 interface ProtectedRouteProps {
   allowedRoles?: UserRole[];
   requiredPermission?: string;
+  allowRoleless?: boolean;
+  redirectTo?: string;
 }
 
 export default function ProtectedRoute({
   allowedRoles,
   requiredPermission,
+  allowRoleless = false,
+  redirectTo = "/admin/login",
 }: ProtectedRouteProps) {
   const { user, isAuthenticated, isLoading, isInitialized } = useAuthStore();
 
@@ -22,10 +26,15 @@ export default function ProtectedRoute({
   }
 
   if (!isAuthenticated || !user) {
-    return <Navigate to="/admin/login" replace />;
+    return <Navigate to={redirectTo} replace />;
   }
 
-  if (allowedRoles && (!user.role || !allowedRoles.includes(user.role.code))) {
+  if (
+    allowedRoles &&
+    (user.role
+      ? !allowedRoles.includes(user.role.code)
+      : !allowRoleless)
+  ) {
     return <Navigate to="/admin/unauthorized" replace />;
   }
 

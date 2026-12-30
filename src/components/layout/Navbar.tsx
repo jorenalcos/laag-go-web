@@ -1,7 +1,9 @@
 
 import { useState } from "react";
-import { Compass, Menu, X } from "lucide-react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Compass, LogOut, Menu, UserRound, X } from "lucide-react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useAuthStore } from "../../features/auth/store/auth.store";
+import { getAuthDestination } from "../../features/auth/utils/authRedirect";
 
 const navigation = [
   { label: "Home", to: "/" },
@@ -11,9 +13,26 @@ const navigation = [
 
 function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const user = useAuthStore((state) => state.user);
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const isInitialized = useAuthStore((state) => state.isInitialized);
+  const logout = useAuthStore((state) => state.logout);
 
   const closeMobileMenu = () => setMobileMenuOpen(false);
+  const closeAccountMenu = () => setAccountMenuOpen(false);
+  const accountPath = user ? getAuthDestination(user) : "/account";
+  const accountLabel = user?.role?.code === "TRAVELER" || user?.role === null
+    ? "My account"
+    : "Admin dashboard";
+  const handleLogout = () => {
+    logout();
+    closeMobileMenu();
+    closeAccountMenu();
+    navigate("/", { replace: true });
+  };
   const handleAboutClick = () => {
     closeMobileMenu();
     if (location.pathname === "/" && location.hash === "#about") {
@@ -70,19 +89,58 @@ function Navbar() {
 
         {/* Desktop actions */}
         <div className="hidden items-center gap-3 md:flex">
-          <Link
-            to="/login"
-            className="rounded-full px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-          >
-            Log in
-          </Link>
+          {isInitialized && isAuthenticated && user ? (
+            <div className="relative">
+              <button
+                type="button"
+                aria-expanded={accountMenuOpen}
+                aria-controls="desktop-account-menu"
+                onClick={() => setAccountMenuOpen((open) => !open)}
+                className="inline-flex max-w-48 items-center gap-2 rounded-full border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                <UserRound size={17} aria-hidden="true" />
+                <span className="truncate">{user.name}</span>
+              </button>
+              {accountMenuOpen && (
+                <div
+                  id="desktop-account-menu"
+                  className="absolute right-0 top-full z-50 mt-2 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
+                >
+                  <Link
+                    to={accountPath}
+                    onClick={closeAccountMenu}
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  >
+                    {accountLabel}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-red-700 hover:bg-red-50"
+                  >
+                    <LogOut size={16} aria-hidden="true" />
+                    Log out
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : isInitialized ? (
+            <>
+              <Link
+                to="/login"
+                className="rounded-full px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              >
+                Log in
+              </Link>
 
-          <Link
-            to="/register"
-            className="rounded-full bg-teal-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-teal-800"
-          >
-            Get started
-          </Link>
+              <Link
+                to="/register"
+                className="rounded-full bg-teal-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-teal-800"
+              >
+                Get started
+              </Link>
+            </>
+          ) : null}
         </div>
 
         {/* Mobile menu button */}
@@ -125,23 +183,46 @@ function Navbar() {
               About us
             </Link>
 
-            <div className="flex gap-3 border-t border-slate-100 pt-4">
-              <Link
-                to="/login"
-                onClick={closeMobileMenu}
-                className="flex-1 rounded-full border border-slate-200 px-4 py-3 text-center text-sm font-semibold"
-              >
-                Log in
-              </Link>
+            {isInitialized && isAuthenticated && user ? (
+              <div className="flex flex-col gap-3 border-t border-slate-100 pt-4">
+                <p className="truncate text-sm font-semibold text-slate-800">
+                  Signed in as {user.name}
+                </p>
+                <Link
+                  to={accountPath}
+                  onClick={closeMobileMenu}
+                  className="text-sm font-medium text-teal-700"
+                >
+                  {accountLabel}
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-2 text-left text-sm font-semibold text-red-700"
+                >
+                  <LogOut size={16} aria-hidden="true" />
+                  Log out
+                </button>
+              </div>
+            ) : isInitialized ? (
+              <div className="flex gap-3 border-t border-slate-100 pt-4">
+                <Link
+                  to="/login"
+                  onClick={closeMobileMenu}
+                  className="flex-1 rounded-full border border-slate-200 px-4 py-3 text-center text-sm font-semibold"
+                >
+                  Log in
+                </Link>
 
-              <Link
-                to="/register"
-                onClick={closeMobileMenu}
-                className="flex-1 rounded-full bg-teal-700 px-4 py-3 text-center text-sm font-semibold text-white"
-              >
-                Get started
-              </Link>
-            </div>
+                <Link
+                  to="/register"
+                  onClick={closeMobileMenu}
+                  className="flex-1 rounded-full bg-teal-700 px-4 py-3 text-center text-sm font-semibold text-white"
+                >
+                  Get started
+                </Link>
+              </div>
+            ) : null}
           </div>
         </div>
       )}
