@@ -7,6 +7,7 @@ import type {
   BookingStatus,
   CreateBookingInput,
   UpdateBookingInput,
+  RecordPaymentInput,
 } from "../types/booking.types";
 
 export const bookingKeys = {
@@ -15,6 +16,7 @@ export const bookingKeys = {
   list: (params: BookingListParams) => [...bookingKeys.lists(), params] as const,
   details: () => [...bookingKeys.all, "detail"] as const,
   detail: (id: string) => [...bookingKeys.details(), id] as const,
+  payments: (id: string) => [...bookingKeys.all, "payments", id] as const,
 };
 
 export function useBookings(params: BookingListParams = {}, enabled = true) {
@@ -23,6 +25,23 @@ export function useBookings(params: BookingListParams = {}, enabled = true) {
 
 export function useBooking(id: string) {
   return useQuery({ queryKey: bookingKeys.detail(id), queryFn: () => bookingApi.getById(id), enabled: Boolean(id) });
+}
+
+export function useBookingPayments(id: string, enabled = true) {
+  return useQuery({ queryKey: bookingKeys.payments(id), queryFn: () => bookingApi.getPayments(id), enabled: Boolean(id) && enabled });
+}
+
+export function useRecordBookingPayment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, payload }: { id: string; payload: RecordPaymentInput }) => bookingApi.recordPayment(id, payload),
+    onSuccess: async (_result, variables) => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: bookingKeys.payments(variables.id) }),
+        queryClient.invalidateQueries({ queryKey: bookingKeys.detail(variables.id) }),
+      ]);
+    },
+  });
 }
 
 function useRefreshBookings() {

@@ -4,6 +4,35 @@ export type BookingStatus =
   | "COMPLETED"
   | "CANCELLED";
 
+export type PaymentMethod = "CASH" | "BANK_TRANSFER" | "GCASH" | "OTHER";
+export interface BookingPayment {
+  id: string;
+  bookingId: string;
+  amount: string;
+  currency: string;
+  method: PaymentMethod;
+  status: "RECORDED" | "VOIDED";
+  referenceNo: string | null;
+  notes: string | null;
+  paidAt: string;
+  createdAt: string;
+  RecordedBy: { id: string; name: string };
+}
+export interface BookingPayments {
+  bookingTotal: string;
+  totalPaid: string;
+  balance: string;
+  currency: string;
+  payments: BookingPayment[];
+}
+export interface RecordPaymentInput {
+  amount: number;
+  method: PaymentMethod;
+  paidAt: string;
+  referenceNo?: string | null;
+  notes?: string | null;
+}
+
 export interface BookingInquiry {
   id: string;
   guestName: string;

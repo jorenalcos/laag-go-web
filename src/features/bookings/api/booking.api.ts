@@ -7,6 +7,8 @@ import type {
   BookingStatus,
   CreateBookingInput,
   UpdateBookingInput,
+  BookingPayments,
+  RecordPaymentInput,
 } from "../types/booking.types";
 
 interface ApiResponse<T> {
@@ -16,6 +18,16 @@ interface ApiResponse<T> {
 }
 
 export const bookingApi = {
+  async getPayments(id: string) {
+    const response = await api.get<ApiResponse<BookingPayments>>(`/bookings/${id}/payments`);
+    return response.data.data;
+  },
+
+  async recordPayment(id: string, payload: RecordPaymentInput) {
+    const response = await api.post<ApiResponse<BookingPayments>>(`/bookings/${id}/payments`, payload);
+    return response.data.data;
+  },
+
   async getAll(params: BookingListParams = {}) {
     const response = await api.get<ApiResponse<BookingListResponse>>("/bookings", { params });
     return response.data.data;
