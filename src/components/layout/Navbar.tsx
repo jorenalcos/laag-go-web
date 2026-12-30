@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Compass, Menu, X } from "lucide-react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 
 const navigation = [
   { label: "Home", to: "/" },
@@ -11,8 +11,15 @@ const navigation = [
 
 function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   const closeMobileMenu = () => setMobileMenuOpen(false);
+  const handleAboutClick = () => {
+    closeMobileMenu();
+    if (location.pathname === "/" && location.hash === "#about") {
+      document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `text-sm font-medium transition ${
@@ -52,12 +59,13 @@ function Navbar() {
             </NavLink>
           ))}
 
-          <a
-            href="/#about"
+          <Link
+            to="/#about"
             className="text-sm font-medium text-slate-600 transition hover:text-teal-700"
+            onClick={handleAboutClick}
           >
             About us
-          </a>
+          </Link>
         </div>
 
         {/* Desktop actions */}
@@ -109,13 +117,13 @@ function Navbar() {
               </NavLink>
             ))}
 
-            <a
-              href="/#about"
-              onClick={closeMobileMenu}
+            <Link
+              to="/#about"
+              onClick={handleAboutClick}
               className="text-sm font-medium text-slate-600"
             >
               About us
-            </a>
+            </Link>
 
             <div className="flex gap-3 border-t border-slate-100 pt-4">
               <Link

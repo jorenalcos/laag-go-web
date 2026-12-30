@@ -69,7 +69,7 @@ function HeroSection() {
         <div className="relative">
           <div className="overflow-hidden rounded-[2rem]">
             <img
-              src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1200&q=90"
+              src="/kawasan_falls.png"
               alt="Beautiful tropical island destination"
               className="h-[400px] w-full object-cover sm:h-[500px]"
             />

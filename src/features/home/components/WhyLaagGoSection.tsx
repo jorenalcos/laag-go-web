@@ -23,7 +23,7 @@ const benefits = [
 
 function WhyLaagGoSection() {
   return (
-    <section id="about" className="bg-slate-50 py-24">
+    <section id="about" className="scroll-mt-20 bg-slate-50 py-24">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="mb-3 text-sm font-bold uppercase tracking-wider text-teal-700">

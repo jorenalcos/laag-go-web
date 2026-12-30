@@ -107,22 +107,14 @@ function TourDetailsPage() {
                 <div className="relative flex min-h-[280px] items-center justify-center bg-gradient-to-br from-teal-800 to-teal-600 px-6 py-16 text-center sm:min-h-[380px]">
                   <img src={tour.TourMedia[0]?.MediaAsset.secureUrl ?? "/tour-fallback.svg"} alt={tour.TourMedia[0] ? `${tour.title} tour` : "Cebu mountains and sea"} className="absolute inset-0 h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-slate-950/45" />
-                  <div className="max-w-2xl text-white">
-                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-100">
-                      Explore Cebu
-                    </p>
-                    <h1 className="mt-4 text-3xl font-bold sm:text-5xl">
-                      {tour.title}
-                    </h1>
-                    <p className="mt-4 text-teal-50">
-                      {tour.description || "Discover your next Cebu adventure with LaagGo."}
-                    </p>
-                  </div>
                 </div>
               </div>
 
               {tour.TourMedia.length > 1 && <section aria-label="Tour photo gallery" className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{tour.TourMedia.slice(1).map((item, index) => <a key={item.id} href={item.MediaAsset.secureUrl} target="_blank" rel="noreferrer" aria-label={`View ${tour.title} photo ${index + 2}`}><img src={item.MediaAsset.secureUrl} alt={`${tour.title} photo ${index + 2}`} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover" /></a>)}</section>}
 
+              <h1 className="mt-8 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                {tour.title}
+              </h1>
 
               <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
                 {/* Main content */}
@@ -145,7 +137,21 @@ function TourDetailsPage() {
 
                     <div className="flex items-center gap-2 text-sm text-slate-600">
                       <MapPin size={19} className="text-teal-700" />
-                      Cebu, Philippines
+                      {tour.TourDestination.length > 0 ? (
+                        <span className="flex flex-wrap gap-x-2 gap-y-1">
+                          {tour.TourDestination.map(({ Destination }) => (
+                            <Link
+                              key={Destination.id}
+                              to={`/tours?destination=${encodeURIComponent(Destination.slug)}`}
+                              className="hover:text-teal-700 hover:underline"
+                            >
+                              {Destination.name}
+                            </Link>
+                          ))}
+                        </span>
+                      ) : (
+                        "Cebu, Philippines"
+                      )}
                     </div>
                   </div>
 

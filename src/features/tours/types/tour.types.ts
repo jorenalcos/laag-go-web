@@ -55,7 +55,7 @@ export interface PublicTour {
   createdAt: string;
   updatedAt: string;
   defaultItineraryTemplateId: string | null;
-  ItineraryTemplate: PublicItineraryTemplate | null; // Expand this when the API returns itinerary data.
+  ItineraryTemplate: PublicItineraryTemplate | null;
   TourMedia: TourMediaAssociation[];
   TourDestination: { destinationId: string; Destination: { id: string; slug: string; name: string } }[];
 }
